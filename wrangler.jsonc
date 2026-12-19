@@ -5,7 +5,7 @@
 // `wrangler secret put` (see docs/deploy-cloudflare.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "next-shopify-starter",
+  "name": "odyn-nextjs-shopify-starter",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-01",
   // nodejs_compat: Next's server needs Node.js APIs. global_fetch_strictly_public:
@@ -26,22 +26,22 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "next-shopify-starter",
+      "service": "odyn-nextjs-shopify-starter",
     },
   ],
   // Incremental cache: prerendered pages and "use cache" entries.
   "r2_buckets": [
     {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "next-shopify-starter-cache",
+      "bucket_name": "odyn-nextjs-shopify-starter-cache",
     },
   ],
   // Tag cache for revalidateTag. Add "database_id" from
-  // `wrangler d1 create next-shopify-starter-tags`.
+  // `wrangler d1 create odyn-nextjs-shopify-starter-tags`.
   "d1_databases": [
     {
       "binding": "NEXT_TAG_CACHE_D1",
-      "database_name": "next-shopify-starter-tags",
+      "database_name": "odyn-nextjs-shopify-starter-tags",
     },
   ],
   // Revalidation queue.

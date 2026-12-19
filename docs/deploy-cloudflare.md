@@ -21,7 +21,7 @@ Cloudflare's own Next.js guide now leads with [vinext](https://developers.cloudf
 
 ## Resources and bindings
 
-`wrangler.jsonc` has placeholder names (`next-shopify-starter`, `next-shopify-starter-cache`, `next-shopify-starter-tags`) and no account or database ids. Rename them, then create:
+`wrangler.jsonc` has placeholder names (`odyn-nextjs-shopify-starter`, `odyn-nextjs-shopify-starter-cache`, `odyn-nextjs-shopify-starter-tags`) and no account or database ids. Rename them, then create:
 
 | Binding                    | Resource                                 | Create it with                                              | Used for                                                                   |
 | -------------------------- | ---------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
