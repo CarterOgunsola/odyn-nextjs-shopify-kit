@@ -1,3 +1,5 @@
+import { MOTION_HEAD_SCRIPT } from "@odyn/next-motion/head-script";
+import { MotionStage } from "@odyn/next-motion/react";
 import { BRAND } from "@/lib/brand";
 import type { Metadata, Viewport } from "next";
 import { Fragment, Suspense } from "react";
@@ -62,7 +64,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     : null;
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_HEAD_SCRIPT }} />
+      </head>
       <body>
         {/* The only script allowed to run before consent is known. */}
         {gtmId && (
@@ -91,6 +96,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <ConsentBanner />
           <ConsentPreferences />
           {gtmId && <GoogleTagManager id={gtmId} />}
+          <Suspense fallback={null}>
+            <MotionStage />
+          </Suspense>
           {klaviyoSiteId && <KlaviyoOnsite siteId={klaviyoSiteId} />}
           {attentiveBrand && <AttentiveTag brand={attentiveBrand} />}
           {/* Reads the URL, which a page with unknown params (an order

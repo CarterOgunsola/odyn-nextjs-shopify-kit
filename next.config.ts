@@ -18,6 +18,7 @@ requireProductionSiteUrl(process.env);
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  transpilePackages: ["@odyn/next-motion"],
   // Automatic memoization of components and hooks.
   reactCompiler: true,
   // next dev otherwise writes an AGENTS.md into the project root.

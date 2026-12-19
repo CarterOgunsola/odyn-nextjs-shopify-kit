@@ -1,13 +1,13 @@
-// The shapes of this site's routes (src/app), so the proxy can tell a URL
-// no route will match before Next routes it. A test keeps this in step with
-// the app directory. Metadata files (robots.txt, sitemap.xml) and Next's
-// own paths are included.
-const ROUTES = [
+const PAGES = [
   /^\/$/,
   /^\/(shop|search|cart|cookies|privacy|terms|privacy-choices)$/,
   /^\/(products|collections|policies)\/[^/]+$/,
+  /^\/account(\/orders(\/[^/]+)?|\/profile|\/addresses)?$/,
+];
+
+const HANDLERS = [
   /^\/cart\/(checkout|buy-now)$/,
-  /^\/account(\/orders(\/[^/]+)?|\/link-cart|\/profile|\/addresses)?$/,
+  /^\/account\/link-cart$/,
   /^\/discount\/[^/]+$/,
   /^\/api\//,
   /^\/sitemap-shop(\.xml|\/[^/]+\/[^/]+)$/,
@@ -16,7 +16,17 @@ const ROUTES = [
   /^\/_next\//,
 ];
 
+const ROUTES = [...PAGES, ...HANDLERS];
+
+const normalize = (pathname: string) =>
+  pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
 export function isAppRoute(pathname: string): boolean {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const path = normalize(pathname);
   return ROUTES.some((route) => route.test(path));
+}
+
+export function isPageRoute(pathname: string): boolean {
+  const path = normalize(pathname);
+  return PAGES.some((route) => route.test(path));
 }

@@ -1,0 +1,34 @@
+{
+  "name": "@odyn/next-motion",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "*.css",
+    "./src/gsap.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./head-script": "./src/head-script.ts",
+    "./react": "./src/react.tsx",
+    "./smooth": "./src/smooth.ts",
+    "./reveal": "./src/reveal.ts",
+    "./lines": "./src/lines.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": {
+    "gsap": ">=3.12.0",
+    "lenis": ">=1.1.0",
+    "next": ">=16.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "gsap": {
+      "optional": true
+    },
+    "lenis": {
+      "optional": true
+    }
+  }
+}

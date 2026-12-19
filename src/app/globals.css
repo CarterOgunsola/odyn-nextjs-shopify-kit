@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@odyn/next-motion/styles.css";
 
 /*
  * Base styles for every page. Element defaults beyond these (headings,
