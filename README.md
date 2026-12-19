@@ -1,6 +1,6 @@
-# odyn-nextjs-shopify-starter
+# odyn-nextjs-shopify-kit
 
-[![CI](https://github.com/CarterOgunsola/odyn-nextjs-shopify-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/CarterOgunsola/odyn-nextjs-shopify-starter/actions/workflows/ci.yml)
+[![CI](https://github.com/CarterOgunsola/odyn-nextjs-shopify-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/CarterOgunsola/odyn-nextjs-shopify-kit/actions/workflows/ci.yml)
 
 A Shopify Plus ready, headless storefront starter: Next.js 16 (App Router, Cache Components and Partial Prerendering, React Compiler), React 19, TypeScript and Tailwind 4, on Shopify's Storefront API and Customer Account API through `@shopify/hydrogen` (framework-agnostic). It ships with a consent layer, security headers, optional marketing and review vendors, and unit, integration and end-to-end tests that never touch the network.
 
@@ -23,7 +23,7 @@ It is brand-free: the store's name, the cookie prefix and the consent policy are
 Requires Node 24 (`.nvmrc`) and pnpm 10.
 
 ```sh
-pnpm dlx giget@latest gh:CarterOgunsola/odyn-nextjs-shopify-starter my-store
+pnpm dlx giget@latest gh:CarterOgunsola/odyn-nextjs-shopify-kit my-store
 cd my-store
 nvm use
 pnpm install
